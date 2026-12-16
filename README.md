@@ -14,7 +14,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Trustpilot Company Info API](#trustpilot-company-info-api) | `/v2/trustpilot/company/info` | 1 | Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior. |
+| [Trustpilot Company Info API](#trustpilot-company-info-api) | `/v2/trustpilot/company/info` | 100 | Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior. |
 
 ## Table of contents
 
@@ -46,7 +46,7 @@ pip install requests        # Python
 
 Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior.
 
-`GET | POST https://api.piloterr.com/v2/trustpilot/company/info` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/trustpilot/company/info` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -273,7 +273,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/trustpilot/company/info` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/trustpilot/company/info` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Trustpilot API return?
 
