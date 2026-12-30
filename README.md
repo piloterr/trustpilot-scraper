@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Trustpilot Scraper API by Piloterr – scrape Trustpilot data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trustpilot-scraper"><img src="images/banner.png" alt="Trustpilot Scraper API by Piloterr – scrape Trustpilot data as JSON" width="100%"></a>
 </p>
 
 # Trustpilot Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=trustpilot-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Trustpilot Scraper API** lets you extract public data from Trustpilot as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Trustpilot Company Info API** — Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior.
+- **Trustpilot Company Info API** — Read a company profile on Trustpilot by domain or URL: TrustScore, stars, categories, contact details, reply behaviour and similar firms.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Trustpilot Company Info API](#trustpilot-company-info-api) | `/v2/trustpilot/company/info` | 100 | Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior. |
+| [Trustpilot Company Info API](#trustpilot-company-info-api) | `/v2/trustpilot/company/info` | 200 | Read a company profile on Trustpilot by domain or URL |
 
 ## Table of contents
 
@@ -30,7 +30,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=trustpilot-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -44,15 +44,15 @@ pip install requests        # Python
 
 ## Trustpilot Company Info API
 
-Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior.
+Read a company profile on Trustpilot by domain or URL: TrustScore, stars, categories, contact details, reply behaviour and similar firms.
 
-`GET | POST https://api.piloterr.com/v2/trustpilot/company/info` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/trustpilot/company/info` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A Trustpilot company URL or domain name. |
+| `query` | string | ✅ | Company to read: its Trustpilot review URL, its website URL or its domain name. A subdomain is treated as its own company page; a leading www is ignored. |
 
 ### Python example
 
@@ -115,6 +115,8 @@ type TrustpilotCompanyInfo = {
     name?: string;
     domain?: string;
   }[];
+  review_statistics?: Record<string, unknown>;
+  sidebar?: Record<string, unknown>;
 };
 
 const params = new URLSearchParams({
@@ -205,31 +207,31 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `stars` | integer |  |
-| `activity` | object |  |
+| `id` | string | Trustpilot identifier of the company profile. |
+| `stars` | integer | Star rating shown by Trustpilot, up to 5. |
+| `activity` | object | Activity of the company on Trustpilot, such as claimed profile and reply behaviour to reviews. |
 | `activity.is_claimed` | boolean |  |
 | `activity.reply_behavior` | object |  |
-| `is_closed` | boolean |  |
-| `breadcrumb` | object |  |
+| `is_closed` | boolean | True when the business is marked as closed. |
+| `breadcrumb` | object | Names of the top, middle and bottom level of the company category. |
 | `breadcrumb.mid_level_display_name` | string |  |
 | `breadcrumb.top_level_display_name` | string |  |
 | `breadcrumb.bottom_level_display_name` | string |  |
-| `categories[]` | object[] |  |
+| `categories[]` | object[] | Trustpilot categories of the company, each with id, name and, when given, rank and is_primary. |
 | `categories[].id` | string |  |
 | `categories[].name` | string |  |
 | `categories[].rank` | string |  |
 | `categories[].is_primary` | boolean |  |
-| `is_claimed` | boolean |  |
-| `trust_score` | number |  |
-| `website_url` | string |  |
-| `contact_info` | object |  |
+| `is_claimed` | boolean | True when the company has claimed its profile. |
+| `trust_score` | number | TrustScore of the company, on a scale up to 5. |
+| `website_url` | string | Company website shown on the profile. |
+| `contact_info` | object | Company contact details published on the profile, such as email, phone, city and country. |
 | `contact_info.city` | string |  |
 | `contact_info.email` | string |  |
 | `contact_info.phone` | string |  |
 | `contact_info.country` | string |  |
-| `display_name` | string |  |
-| `website_title` | string |  |
+| `display_name` | string | Company name shown on Trustpilot. |
+| `website_title` | string | Website name shown on the profile, such as the domain. |
 
 ## Code examples in other languages
 
@@ -258,7 +260,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Trustpilot plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Trustpilot plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=trustpilot-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -274,7 +276,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/trustpilot/company/info` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/trustpilot/company/info` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=trustpilot-scraper) for plans.
 
 ### What data does the Trustpilot API return?
 
@@ -313,20 +315,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=trustpilot-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=trustpilot-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trustpilot-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trustpilot-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Trustpilot is a trademark of its respective owner. This repository is not affiliated with or endorsed by Trustpilot. Examples are released under the MIT license.</sub>
